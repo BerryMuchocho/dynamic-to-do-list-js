@@ -8,36 +8,27 @@ document.addEventListener("DOMContentLoaded", () => {
     // Function to add a task
     function addTask() {
 
-        // Get and trim user input
         const taskText = taskInput.value.trim();
 
-        // Check if empty
         if (taskText === "") {
             alert("Please enter a task.");
-            return; 
+            return;
         }
 
-        // Create li element
         const li = document.createElement("li");
         li.textContent = taskText;
 
-        // Create remove button
         const removeBtn = document.createElement("button");
         removeBtn.textContent = "Remove";
         removeBtn.className = "remove-btn";
 
-        // Assign onclick to remove task
         removeBtn.onclick = function () {
             taskList.removeChild(li);
         };
 
-        // Add remove button to li
         li.appendChild(removeBtn);
-
-        // Add li to task list
         taskList.appendChild(li);
 
-        // Clear input
         taskInput.value = "";
     }
 
@@ -51,6 +42,5 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Call addTask on DOMContentLoaded (as required)
-    addTask();
+   
 });
